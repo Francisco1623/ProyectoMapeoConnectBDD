@@ -39,6 +39,10 @@
                         <td th:text="${person.sex} ? 'Mujer' : 'Hombre'"></td>
                         
                         <td class="d-flex justify-content-start">
+                        <a th:href="@{/person/view/{id}(id=${person.id})}" 
+                               class="btn btn-sm btn-info text-white me-2" title="Ver">
+                                <i class="bi bi-pencil-square"></i> Ver Contactos
+                            </a>
                             <a th:href="@{/person/edit/{id}(id=${person.id})}" 
                                class="btn btn-sm btn-info text-white me-2" title="Editar">
                                 <i class="bi bi-pencil-square"></i> Editar

@@ -67,6 +67,20 @@ public class PersonController {
 
 		return "redirect:/person/list";
 	}
+	
+	@GetMapping("/view/{id}")
+	public String showContactForm(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+		try {
+			Person person = personService.findById(id);
+			model.addAttribute("contactList", person.getListContacts());
+			model.addAttribute("action", "view");
+			return "person/form";
+
+		} catch (Exception e) {
+			redirectAttributes.addFlashAttribute("error", e.getMessage());
+			return "redirect:/person/list";
+		}
+	}
 
 	@GetMapping("/edit/{id}")
 	public String showEditForm(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {

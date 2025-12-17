@@ -13,6 +13,8 @@
             <span th:if="${action == 'create'}">Añadir Nueva Persona</span>
             <span th:if="${action == 'edit'}">Editar Persona</span>
             <span th:if="${action == 'delete'}">Confirmar Eliminación</span>
+            <span th:if="${action == 'view'}">Ver Contactos</span>
+            
         </h2>
 
 
@@ -72,6 +74,12 @@
                     </div>
                 </div>
                 <div th:if="${#fields.hasErrors('sex')}" class="text-danger small" th:errors="*{sex}">Error de sexo</div>
+            </div>
+            <div th:if="${action=='view'}">
+            	<ul th:each="contact : ${contactList}">
+            		<li th:text="${contact.value}"></li>
+            	
+            	</ul>
             </div>
 
             <div class="mt-4">
