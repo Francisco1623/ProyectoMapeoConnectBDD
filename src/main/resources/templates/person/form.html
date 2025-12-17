@@ -13,14 +13,13 @@
             <span th:if="${action == 'create'}">Añadir Nueva Persona</span>
             <span th:if="${action == 'edit'}">Editar Persona</span>
             <span th:if="${action == 'delete'}">Confirmar Eliminación</span>
-            <span th:if="${action == 'view'}">Ver Contactos</span>
             
         </h2>
 
 
         
         <form th:action="${action == 'create'} ? @{/person/new} : 
-        		 (${action == 'edit'} ? @{/person/edit/${person.id}} : 
+        		 (${action == 'edit'} ? @{/person/edit/{id}(id=${person.id})} : 
                  @{/person/delete(id=${person.id})})" th:object="${person}" th:method="POST"   class="p-4 border rounded shadow-sm">
             
             <input type="hidden" th:if="${action != 'create'}" th:field="*{id}" />
@@ -75,12 +74,7 @@
                 </div>
                 <div th:if="${#fields.hasErrors('sex')}" class="text-danger small" th:errors="*{sex}">Error de sexo</div>
             </div>
-            <div th:if="${action=='view'}">
-            	<ul th:each="contact : ${contactList}">
-            		<li th:text="${contact.value}"></li>
-            	
-            	</ul>
-            </div>
+            
 
             <div class="mt-4">
                 <th:block>
